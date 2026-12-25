@@ -19,6 +19,25 @@ In PowerShell, use `Get-Content points.txt | ./plot.exe` for the second command.
 
 Expect two rejected rows and a # at (6,4). The plotter checks bounds before indexing, maps Cartesian Y to screen rows and marks repeated visits. Change an input to (21,0) to test the right boundary.
 
+## Data flow
+
+```mermaid
+flowchart LR
+  A["Coordinate rows"] --> B["Bounds checks"] --> C["Text grid"]
+```
+
+## Validation
+
+Expected output includes two rejected rows and one duplicate marker.
+
+## Design decision
+
+Negative and oversized coordinates would index outside the grid. Bounds checks run before indexing.
+
+## Next step
+
+Add a command-line size option and automated output comparison.
+
 ---
 
-Standalone reconstruction using sample inputs. [More projects by Ryan Nguyen](https://github.com/ryannguyen14-04)
+Standalone reconstruction using sample inputs. [Engineering portfolio](https://ryannguyen14-04.github.io/)
