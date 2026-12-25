@@ -1,0 +1,18 @@
+name: C++ build and fixture
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and check the sample plot
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror plot.cpp -o plot
+          ./plot < points.txt > grid.txt 2> rejected.txt
+          grep -Fx 'Rejected: 2' rejected.txt
+          test "$(sed -n '7p' grid.txt | cut -c7)" = '#'
